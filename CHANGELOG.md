@@ -2,6 +2,11 @@
 
 Alle wijzigingen per versie. Nieuwste bovenaan.
 
+## [1.47.0] - 2026-12-01
+
+- Toestemming intrekken ruimt nu ook de Meta-gegevens in localStorage op (`lastExternalReferrer`, `lastExternalReferrerTime`), naast de marketingcookies.
+- Inline nieuwsbriefblok in stories stuurt `web_aanmeldbron=story` mee, net als het blok onder de story, zodat de herkomst in HubSpot niet leeg blijft.
+
 ## [1.46.0] - 2026-11-18
 
 - Eventpagina's (CMS 'Events'): knop 'Zet in je agenda' geeft op desktop de keuze Google Agenda, Outlook (Microsoft 365) of Apple/overige (.ics); op telefoon en tablet direct het .ics (hele dag zonder einddatum, anders van start tot eind). 'Deel met je +1' opent op telefoon het deelmenu en kopieert op desktop de link. Lege menugangen, menukaart en links worden verborgen.

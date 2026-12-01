@@ -2,7 +2,7 @@
  * The Food Line-up – website scripts
  * https://github.com/thefoodlineup/website
  *
- * Geladen in Webflow via jsDelivr met een vaste versie (zie README). v1.46.0
+ * Geladen in Webflow via jsDelivr met een vaste versie (zie README). v1.47.0
  * Elke module zoekt zijn eigen data-attributen en doet niets als die niet op de pagina staan.
  */
 (function () {
@@ -2020,7 +2020,7 @@
 
     // Toestemming ingetrokken: cookies van die categorie opruimen. Google
     // gebruikt ze dan niet meer (Consent Mode), maar ze horen ook weg.
-    var CLEAN = { analytics: /^_ga(_|$)/, marketing: /^(_gcl_|_gac_|hubspotutk$|__hstc$|__hssc$|__hssrc$|_fbp$)/ };
+    var CLEAN = { analytics: /^_ga(_|$)/, marketing: /^(_gcl_|_gac_|hubspotutk$|__hstc$|__hssc$|__hssrc$|_fbp$|_fbc$|lastExternalReferrer(Time)?$)/ };
     function dropCookie(name) {
       var host = location.hostname, parts = host.split('.');
       var domains = ['', host, '.' + host];
@@ -2760,6 +2760,12 @@
     form.setAttribute('data-form', 'nieuwsbrief-story');
     form.setAttribute('data-hs-subscribe', '');
     form.removeAttribute('data-hs-tracking');
+    // Herkomst meesturen, net als het blok onder de story (anders blijft web_aanmeldbron leeg).
+    if (!form.querySelector('input[name="web_aanmeldbron"]')) {
+      var src = document.createElement('input');
+      src.type = 'hidden'; src.name = 'web_aanmeldbron'; src.value = 'story';
+      form.appendChild(src);
+    }
     form.setAttribute('aria-label', tr('Aanmelden voor de nieuwsbrief', 'Sign up for the newsletter'));
     box.setAttribute('aria-label', tr('Nieuwsbrief', 'Newsletter'));
     box.classList.add('is-newsletter');
